@@ -76,7 +76,7 @@ class GoldpriceData {
   num? volatility30d;
   List<GoldpriceDataDailyItem>? daily;
   String? marketStatus;
-  GoldpriceDataKaratgram? karatGram;
+  Map<String, num>? karatGram;
   GoldpriceDataFormatted? formatted;
 
   GoldpriceData({
@@ -125,7 +125,7 @@ class GoldpriceData {
       volatility30d: json['volatility30d'],
       daily: (json['daily'] as List?)?.map((e) => GoldpriceDataDailyItem.fromJson(e)).toList(),
       marketStatus: json['marketStatus'],
-      karatGram: json['karatGram'] != null ? GoldpriceDataKaratgram.fromJson(json['karatGram']) : null,
+      karatGram: json['karatGram'] == null ? null : (json['karatGram'] as Map).map((k0, e0) => MapEntry(k0 as String, e0 as num)),
       formatted: json['formatted'] != null ? GoldpriceDataFormatted.fromJson(json['formatted']) : null,
     );
 }
@@ -142,33 +142,6 @@ class GoldpriceDataDailyItem {
   factory GoldpriceDataDailyItem.fromJson(Map<String, dynamic> json) => GoldpriceDataDailyItem(
       date: json['date'],
       price: json['price'],
-    );
-}
-
-class GoldpriceDataKaratgram {
-  num? 24k;
-  num? 22k;
-  num? 21k;
-  num? 18k;
-  num? 14k;
-  num? 10k;
-
-  GoldpriceDataKaratgram({
-    this.24k,
-    this.22k,
-    this.21k,
-    this.18k,
-    this.14k,
-    this.10k,
-  });
-
-  factory GoldpriceDataKaratgram.fromJson(Map<String, dynamic> json) => GoldpriceDataKaratgram(
-      24k: json['24k'],
-      22k: json['22k'],
-      21k: json['21k'],
-      18k: json['18k'],
-      14k: json['14k'],
-      10k: json['10k'],
     );
 }
 
